@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -44,14 +44,14 @@ def main():
     )
     df = df.sort_values("date").reset_index(drop=True)
 
-    print("--- Verified Benchmark Cost per 198-Question Run (2023â€“2026) ---")
+    print("--- Verified Benchmark Cost per 198-Question Run (2023\u20132026) ---")
     print(df[["label", "release_date", "score", "total_cost_usd"]].to_string(index=False))
 
     # Compute step-down frontiers and log-linear annual cost-reduction rates
     tiers = [
-        (0.50, "#0284c7", "â‰¥50% Score Frontier (Baseline)"),
-        (0.70, "#d97706", "â‰¥70% Score Frontier (Human-Expert)"),
-        (0.80, "#7c3aed", "â‰¥80% Score Frontier (Top Frontier)"),
+        (0.50, "#0284c7", "\u226550% Score Frontier (Baseline)"),
+        (0.70, "#d97706", "\u226570% Score Frontier (Human-Expert)"),
+        (0.80, "#7c3aed", "\u226580% Score Frontier (Top Frontier)"),
     ]
 
     print("\n--- Log-Linear Annual Cost Reduction Rates ---")
@@ -137,7 +137,7 @@ def main():
     ax.set_ylabel("Total Benchmark Inference Cost per 198 Questions (USD, log scale)", fontsize=9.8, fontweight="bold", color="#1e293b")
     ax.set_xlabel("Model Release Date", fontsize=10, fontweight="bold", color="#1e293b")
     ax.set_title(
-        "Total Inference Cost to Reach GPQA Diamond Capability Tiers (2023â€“2026)",
+        "Total Inference Cost to Reach GPQA Diamond Capability Tiers (2023\u20132026)",
         fontsize=11.5, fontweight="bold", pad=14, color="#0f172a"
     )
 
@@ -154,3 +154,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
